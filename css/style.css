@@ -1,0 +1,313 @@
+:root {
+    --bg-main: #fcfcfc;
+    --bg-dark: #0a192f;
+    --accent: #2e5cb8;
+    --accent-light: #e6f0ff;
+    --text-dark: #1a1a1a;
+    --text-muted: #666666;
+    --border-color: #eeeeee;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Alexandria', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: block; /* Removed flex center for page layout */
+}
+
+/* Header / Hero Section (Dark Blue) */
+/* Logo Styles */
+.logo-container {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    z-index: 100;
+}
+
+.logo-container img {
+    height: 180px; /* Increased for maximum clarity */
+    width: auto;
+    object-fit: contain;
+    /* Inverts colors, boosts contrast and sharpness */
+    filter: invert(1) grayscale(1) brightness(1.8) contrast(150%) drop-shadow(0 0 5px rgba(255,255,255,0.2));
+    mix-blend-mode: screen; 
+    image-rendering: -webkit-optimize-contrast; /* Sharpening for browsers */
+    transition: transform 0.3s ease;
+}
+
+.logo-container img:hover {
+    transform: scale(1.05);
+}
+
+/* For main page white sections, if needed */
+.logo-dark img {
+    filter: none;
+}
+
+header {
+    background-color: var(--bg-dark);
+    color: white;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(46, 92, 184, 0.2) 0%, rgba(0,0,0,0) 70%);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    position: relative;
+    z-index: 1;
+}
+
+/* Sections */
+section {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+section.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 4rem;
+}
+
+.btn-start {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(58, 110, 238, 0.3);
+}
+
+.btn-start:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(58, 110, 238, 0.4);
+    background: #4a7eff;
+}
+
+.title-wrap {
+    text-align: right;
+    margin-bottom: 2rem;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+}
+
+/* Grid Layout for Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Premium Cards */
+.card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow);
+    border-color: var(--accent-light);
+}
+
+.card-img {
+    background: var(--bg-main);
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Ensure images don't bleed out of rounding */
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area perfectly */
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.1); /* Subtle zoom effect on hover */
+}
+
+.card-tag {
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 0.2rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.read-more {
+    margin-top: auto;
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+}
+
+/* Journey Component Overrides (Keeping it in the center) */
+#app-container {
+    padding: 4rem 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* Background elements for ambiance */
+#glow-orb {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(5, 5, 5, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: breathe 8s infinite alternate ease-in-out;
+}
+
+@keyframes breathe {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* Interactive Elements Styles */
+.btn {
+    background-color: var(--accent);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    margin: 0.5rem auto;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #1e3f7a;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+footer {
+    background: var(--bg-dark);
+    color: white;
+    padding: 4rem 2rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    text-align: right;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 3rem;
+}
+
+.footer-col h4 {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+}
+

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تبيين القصة | الضمير</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-page {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        .story-header-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .content-body {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <main class="story-page">
+        <a href="index.html" class="back-btn">← العودة للرئيسية</a>
+        <h1 id="story-title" style="margin-bottom: 1.5rem; color: var(--bg-dark);"></h1>
+        <img id="story-image" class="story-header-img" src="" alt="">
+        <div id="story-content" class="content-body">
+            <!-- Content will be loaded by JS -->
+        </div>
+    </main>
+
+    <script>
+        const stories = {
+            'amanah': {
+                title: "رجل أعاد مليون دولار وجدها في حقيبة",
+                image: "https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.jpg",
+                content: `في صبيحة يوم بارد، وجد 'أبو محمد' حقيبة سوداء ملقاة بجانب حاوية القمامة. صُدم عندما فتحها ووجد حزمًا من الدولارات تتجاوز المليون. في تلك اللحظة، مرت أمامه حياته الصعبة، ديونه المتراكمة، ومنزله المتهالك. لكن صوتاً هادئاً في داخله كان أقوى من كل تلك المغريات. <br><br> توجه مباشرة إلى قسم الشرطة وأسلم الأمانة. وعندما سأله الضابط: 'ألم تفكر للحظة في الاحتفاظ بها؟' أجاب بابتسامة الواثق: 'لو أخذتها لن أنام، وأنا أفضّل النوم الهادئ على حقيبة مليئة بالقلق'. كُرّم الرجل لاحقاً، لكنه قال إن الجائزة الحقيقية هي السلام الذي يشعر به في قلبه.`
+            },
+            'shajaah': {
+                title: "طبيبة رفضت توقيع تقرير مزوّر",
+                image: "https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg?auto=compress&cs=tinysrgb&w=600",
+                content: `تعرضت الدكتورة ليلى لضغوط هائلة من مدير المستشفى لتغيير سبب وفاة مريض لإخفاء خطأ طبي جسيم ارتكبه جراح مشهور. عُرضت عليها ترقيات خيالية، وهُددت بالفصل في حال الرفض. <br><br> وقفت ليلى في مكتب المدير وقالت جملتها التي أصبحت أيقونة في المستشفى: 'شهادتي العلمية تُعلق على الجدار، لكن ضميري أعيش معه في كل ثانية. لن أزور الحقيقة'. خُسرت وظيفتها في اليوم التالي، لكنها فتحت عيادة صغيرة نالت ثقة الناس جميعاً، لأنهم عرفوا أن كلمتها أغلى من كل المناصب.`
+            },
+            'tawbah': {
+                title: "مدير اعترف بخطأ دمّر حياة موظف",
+                image: "https://images.pexels.com/photos/3758105/pexels-photo-3758105.jpeg?auto=compress&cs=tinysrgb&w=600",
+                content: `بعد عشر سنوات من توليه منصبه، لم يستطع 'خالد' نسيان اليوم الذي تسبب فيه بفصل موظف بريء ليبعد الشبهة عن نفسه في خطأ إداري. وصل خالد لأعلى المراتب، لكن ذنبه كان يلاحقه في أحلامه. <br><br> قرر فجأة البحث عن ذلك الموظف، وجده يعمل في وظيفة بسيطة جداً. لم يكتفِ بالاعتذار، بل ذهب إلى إدارة الشركة وحكى الحقيقة كاملة، متحملاً كافة التبعات القانونية والمهنية. قال خالد: 'لقد استعدت نفسي اليوم، فالعمر لا يكفي لنعيش مع خطأ يقتلنا من الداخل'.`
+            },
+            'insaniyah': {
+                title: "جندي أنقذ عدوه في خضم المعركة",
+                image: "https://cdn.pixabay.com/photo/2016/11/08/04/49/jungle-1807476_1280.jpg",
+                content: `في وسط دخان القذائف، وجد الجندي الشاب أحد جنود العدو جريحاً ونازفاً. بدلاً من الضغط على الزناد، رمى سلاحه وبدأ بتقديم الإسعافات الأولية له تحت خطر القصف. <br><br> عندما سأله زملاؤه لاحقاً عن سبب تعريض حياته للخطر من أجل عدو، قال: 'عندما نظرت في عينيه، لم أرَ جندياً أو عدواً، رأيت إنساناً يستغيث، ورأيت أماً تنتظر عودته. في الحب والرحمة، لا توجد خنادق'. انتهت الحرب، وظل الجنديان صديقين، يرسلان لبعضهما الرسائل في كل عيد، مذكرين العالم أن الإنسانية هي اللغة الوحيدة التي لا تحتاج لترجمة.`
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const storyId = urlParams.get('id');
+        const story = stories[storyId];
+
+        if (story) {
+            document.getElementById('story-title').innerText = story.title;
+            document.getElementById('story-image').src = story.image;
+            document.getElementById('story-content').innerHTML = story.content;
+            document.title = story.title + " | الضمير";
+        } else {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
