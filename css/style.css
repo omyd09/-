@@ -34,7 +34,7 @@ body {
 }
 
 .logo-container img {
-    height: 180px; /* Increased for maximum clarity */
+    height: 130px; /* Premium balanced size for desktop */
     width: auto;
     object-fit: contain;
     /* Inverts colors, boosts contrast and sharpness */
@@ -309,5 +309,160 @@ footer {
     padding-top: 2rem;
     color: rgba(255,255,255,0.4);
     font-size: 0.9rem;
+}
+
+/* --- Responsive Design & Mobile Optimizations --- */
+
+/* Tablet & Medium Screens */
+@media (max-width: 992px) {
+    .logo-container img {
+        height: 110px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 768px) {
+    /* 1. Header (Hero Section) Adjustments */
+    header {
+        padding: 3rem 1.5rem 4rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    /* Move logo out of absolute position to prevent overlapping text */
+    header .logo-container {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        margin: 0 auto 1.5rem !important;
+        display: block !important;
+        text-align: center !important;
+        z-index: 10 !important;
+    }
+
+    header .logo-container img {
+        height: 85px !important;
+        width: auto !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
+
+    header .header-content {
+        padding-top: 0;
+        margin-top: 0;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+    }
+
+    header p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-start {
+        padding: 1rem 2.5rem;
+        font-size: 0.95rem;
+        margin-top: 1.5rem;
+    }
+
+    /* 2. Journey Page Logo & Close Button adjustments for mobile */
+    body > .logo-container {
+        position: absolute !important;
+        top: 1rem !important;
+        left: 1rem !important;
+    }
+    
+    body > .logo-container img {
+        height: 50px !important; /* Small unobtrusive logo on journey page */
+    }
+
+    .back-home {
+        top: 1.5rem !important;
+        right: 1rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    #journey-container {
+        padding: 1rem;
+        margin-top: 3rem; /* Leave room for logo and close button */
+    }
+
+    .journey-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    /* 3. General Layout & Grid Adjustments */
+    section {
+        margin: 2.5rem auto;
+        padding: 0 1.2rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        gap: 1.5rem;
+    }
+
+    .card {
+        padding: 1.2rem;
+    }
+
+    .card-img {
+        height: 180px;
+    }
+
+    /* 4. Footer Adjustments */
+    footer {
+        padding: 3rem 1.5rem 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+        padding-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+        margin-bottom: 1rem;
+    }
+
+    /* 5. Story Page Mobile Optimizations */
+    .story-page {
+        margin: 1.5rem auto !important;
+        padding: 1.2rem !important;
+        border-radius: 12px !important;
+    }
+
+    .story-header-img {
+        height: 220px !important;
+        margin-bottom: 1.2rem !important;
+    }
+
+    #story-title {
+        font-size: 1.6rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .content-body {
+        font-size: 1.05rem !important;
+        line-height: 1.8 !important;
+    }
 }
 
